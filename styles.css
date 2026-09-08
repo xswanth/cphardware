@@ -141,25 +141,44 @@ h1, h2, h3, h4, .headline {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .topbar-group {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
 }
 
 .topbar-item {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .topbar-item .material-symbols-outlined {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--primary-container);
+}
+
+@media (max-width: 640px) {
+  .header-topbar {
+    padding: 0.35rem 0;
+    font-size: 0.75rem;
+  }
+  .topbar-wrapper {
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .topbar-group {
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  /* On very compact screens, hide redundant contact links from topbar since fixed bottom bar is present */
+  .topbar-group:nth-child(2) {
+    display: none;
+  }
 }
 
 .header-main {
@@ -177,44 +196,50 @@ h1, h2, h3, h4, .headline {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
-  gap: 1rem;
+  height: 68px;
+  gap: 0.75rem;
 }
 
 .brand-link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 .brand-logo {
-  height: 40px;
+  height: 38px;
   width: auto;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: var(--font-headline);
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   text-transform: uppercase;
   color: var(--on-surface);
   line-height: 1.1;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .brand-tagline {
   font-family: var(--font-headline);
-  font-size: 0.65rem;
+  font-size: 0.625rem;
   text-transform: uppercase;
   color: var(--on-surface-variant);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .main-nav {
@@ -252,7 +277,15 @@ h1, h2, h3, h4, .headline {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+/* Hide header call/whatsapp buttons on small mobile since fixed bottom bar already provides them */
+@media (max-width: 640px) {
+  .header-actions {
+    display: none;
+  }
 }
 
 /* Button Components */
@@ -432,14 +465,20 @@ h1, h2, h3, h4, .headline {
 /* Hero Section with Parallax Depth */
 .hero-section {
   position: relative;
-  padding: 4rem 0 3.5rem 0;
+  padding: 3rem 0 2.5rem 0;
   background: transparent; /* Dotted background shows completely */
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 2rem 0 1.75rem 0;
+  }
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3rem;
+  gap: 2.25rem;
   align-items: center;
   position: relative;
 }
@@ -447,6 +486,7 @@ h1, h2, h3, h4, .headline {
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
   }
 }
 
@@ -465,14 +505,23 @@ h1, h2, h3, h4, .headline {
   letter-spacing: 0.05em;
   border: 1px solid var(--outline-variant);
   box-shadow: var(--shadow-sm);
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .badge-tag {
+    font-size: 0.6875rem;
+    padding: 0.3rem 0.65rem;
+  }
 }
 
 .hero-title {
-  font-size: clamp(2.1rem, 4vw, 3.1rem);
-  line-height: 1.15;
+  font-size: clamp(1.65rem, 5vw, 2.85rem);
+  line-height: 1.2;
   color: var(--on-surface);
-  margin-top: 1rem;
-  margin-bottom: 1rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.02em;
 }
 
 .hero-highlight {
@@ -482,11 +531,11 @@ h1, h2, h3, h4, .headline {
 }
 
 .hero-subtitle {
-  font-size: 1.0625rem;
+  font-size: clamp(0.9rem, 2.2vw, 1.05rem);
   color: var(--on-surface-variant);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
   max-width: 540px;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 .hero-cta-group {
@@ -556,34 +605,36 @@ h1, h2, h3, h4, .headline {
   position: relative;
   background-color: #ffffff;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   border: 1px solid var(--outline-variant);
   transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   will-change: transform;
 }
 
-.hero-image-wrapper::before {
-  content: "+";
-  position: absolute;
-  top: -10px;
-  left: -10px;
-  font-family: var(--font-headline);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--outline);
-  z-index: 2;
-}
+@media (min-width: 641px) {
+  .hero-image-wrapper::before {
+    content: "+";
+    position: absolute;
+    top: -9px;
+    left: -9px;
+    font-family: var(--font-headline);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--outline);
+    z-index: 2;
+  }
 
-.hero-image-wrapper::after {
-  content: "+";
-  position: absolute;
-  bottom: -10px;
-  right: -10px;
-  font-family: var(--font-headline);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--outline);
-  z-index: 2;
+  .hero-image-wrapper::after {
+    content: "+";
+    position: absolute;
+    bottom: -9px;
+    right: -9px;
+    font-family: var(--font-headline);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--outline);
+    z-index: 2;
+  }
 }
 
 .hero-image-box {
@@ -632,7 +683,7 @@ h1, h2, h3, h4, .headline {
 /* Floating Parallax Accent Badges on Hero */
 .hero-floating-badge {
   position: absolute;
-  padding: 0.5rem 0.85rem;
+  padding: 0.45rem 0.8rem;
   border-radius: var(--radius-full);
   background-color: #ffffff;
   color: var(--on-surface);
@@ -650,13 +701,39 @@ h1, h2, h3, h4, .headline {
 }
 
 .hero-floating-badge-top {
-  top: -15px;
-  right: 20px;
+  top: -14px;
+  right: 16px;
 }
 
 .hero-floating-badge-bottom {
-  bottom: -15px;
-  left: 20px;
+  bottom: -14px;
+  left: 16px;
+}
+
+@media (max-width: 640px) {
+  .hero-image-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-floating-badge {
+    font-size: 0.6875rem;
+    padding: 0.35rem 0.65rem;
+  }
+  .hero-floating-badge-top {
+    top: -10px;
+    right: 10px;
+  }
+  .hero-floating-badge-bottom {
+    bottom: -10px;
+    left: 10px;
+  }
+  .hero-image-caption {
+    padding: 0.75rem 1rem;
+  }
+  .hero-image-caption-title {
+    font-size: 0.875rem;
+  }
 }
 
 /* Feature Banner: Snap & Send (Floating Card on Dot Grid) */
