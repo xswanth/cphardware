@@ -103,6 +103,17 @@ img {
   display: block;
 }
 
+/* Section Scroll Margin Fix for Sticky Header */
+section[id], main[id], header[id] {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 767px) {
+  section[id], main[id], header[id] {
+    scroll-margin-top: 64px;
+  }
+}
+
 /* Typography Utilities */
 .font-headline {
   font-family: var(--font-headline);
@@ -710,27 +721,64 @@ h1, h2, h3, h4, .headline {
   left: 16px;
 }
 
-@media (max-width: 640px) {
+/* Hardware Duct/Masking Tape Aesthetic Accent */
+.tape-strip {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  width: 72px;
+  height: 20px;
+  background-color: rgba(254, 240, 138, 0.92);
+  border: 1px dashed rgba(217, 119, 6, 0.4);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transform: rotate(-3deg);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Mobile Hero Card & Floating Badge Layout Fixes */
+@media (max-width: 767px) {
   .hero-image-wrapper {
-    max-width: 480px;
+    max-width: 100%;
     margin: 0 auto;
-    width: 100%;
   }
+
+  .hero-image-box {
+    aspect-ratio: 16/9;
+    max-height: 210px;
+  }
+
   .hero-floating-badge {
     font-size: 0.6875rem;
-    padding: 0.35rem 0.65rem;
+    padding: 0.3rem 0.65rem;
+    box-shadow: var(--shadow-sm);
   }
+
   .hero-floating-badge-top {
-    top: -10px;
+    top: 10px;
     right: 10px;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
   }
+
+  /* Move bottom badge to top-left inside photo box on mobile so it NEVER hangs below card edge */
   .hero-floating-badge-bottom {
-    bottom: -10px;
+    top: 10px;
     left: 10px;
+    bottom: auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
   }
+
+  .parallax-ticker {
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
   .hero-image-caption {
     padding: 0.75rem 1rem;
   }
+
   .hero-image-caption-title {
     font-size: 0.875rem;
   }

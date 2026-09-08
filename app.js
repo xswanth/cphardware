@@ -77,6 +77,7 @@ function renderProducts() {
 
   container.innerHTML = filtered.map(item => `
     <article class="product-card reveal-item" id="card-${item.id}">
+      <div class="tape-strip"></div>
       <div>
         <div class="card-img-box">
           <img src="${item.image}" alt="${item.title} - ${item.brand} at CP Hardware Velliparamba, Kozhikode" loading="lazy" width="400" height="250" />
@@ -87,13 +88,6 @@ function renderProducts() {
           <h3 class="card-title font-headline">${item.title}</h3>
           <p class="card-desc">${item.desc}</p>
         </div>
-      </div>
-
-      <div class="card-footer">
-        <a href="https://wa.me/919995369708?text=${encodeURIComponent('Hello CP Hardware Velliparamba, I would like to check availability and rates for: ' + item.title)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-full" aria-label="Inquire about ${item.title} on WhatsApp">
-          <span class="material-symbols-outlined" style="font-size: 16px;">chat</span>
-          <span>Ask on WhatsApp</span>
-        </a>
       </div>
     </article>
   `).join('');
