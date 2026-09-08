@@ -81,12 +81,6 @@ function renderProducts() {
           <p class="card-desc">${item.desc}</p>
         </div>
       </div>
-
-      <div class="card-footer">
-        <a href="https://wa.me/919995369708?text=${encodeURIComponent('Hello CP Hardware Velliparamba, I would like to check availability and rates for: ' + item.title)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-full" aria-label="Ask about ${item.title} on WhatsApp">
-          <span class="material-symbols-outlined" style="font-size: 16px;">chat</span> Ask on WhatsApp
-        </a>
-      </div>
     </article>
   `).join('');
 }
