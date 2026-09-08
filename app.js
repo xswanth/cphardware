@@ -72,7 +72,7 @@ function renderProducts() {
     <article class="product-card" id="card-${item.id}">
       <div>
         <div class="card-img-box">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" />
+          <img src="${item.image}" alt="${item.title} - ${item.brand} at CP Hardware Velliparamba, Kozhikode" loading="lazy" width="400" height="250" />
         </div>
         
         <div class="card-body">
@@ -83,7 +83,7 @@ function renderProducts() {
       </div>
 
       <div class="card-footer">
-        <a href="https://wa.me/919995369708?text=${encodeURIComponent('Hello CP Hardware Velliparamba, I would like to check availability and rates for: ' + item.title)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-full">
+        <a href="https://wa.me/919995369708?text=${encodeURIComponent('Hello CP Hardware Velliparamba, I would like to check availability and rates for: ' + item.title)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-full" aria-label="Ask about ${item.title} on WhatsApp">
           <span class="material-symbols-outlined" style="font-size: 16px;">chat</span> Ask on WhatsApp
         </a>
       </div>
