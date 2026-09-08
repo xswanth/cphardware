@@ -1,10 +1,14 @@
 /**
- * CP Hardware - Store Catalog & Contact App
- * Handles category browsing, real-time store hours clock (7:30 AM - 8:00 PM IST),
- * and direct WhatsApp counter inquiries.
+ * CP Hardware - Store Catalog, Parallax & Interaction Engine
+ * Handles:
+ * - 5 Core Hardware Departments
+ * - Smooth Parallax Scrolling & 3D Interactive Card Tilt
+ * - Scroll-triggered Reveal Animations
+ * - Real-time Store Hours Clock (Mon-Sat 7:30 AM - 8:00 PM IST)
+ * - Direct WhatsApp Counter Inquiries
  */
 
-// Simplified Core Hardware Categories
+// 5 Simplified Core Hardware Departments
 const CATALOG_ITEMS = [
   {
     id: 'plumbing',
@@ -55,6 +59,9 @@ let activeCategory = 'all';
 document.addEventListener('DOMContentLoaded', () => {
   renderProducts();
   setupEventListeners();
+  setupParallaxEffects();
+  setupScrollReveal();
+  setupNavHighlighting();
   updateStoreOpeningStatus();
   setInterval(updateStoreOpeningStatus, 60000);
 });
@@ -69,7 +76,7 @@ function renderProducts() {
   });
 
   container.innerHTML = filtered.map(item => `
-    <article class="product-card" id="card-${item.id}">
+    <article class="product-card reveal-item" id="card-${item.id}">
       <div>
         <div class="card-img-box">
           <img src="${item.image}" alt="${item.title} - ${item.brand} at CP Hardware Velliparamba, Kozhikode" loading="lazy" width="400" height="250" />
@@ -81,8 +88,18 @@ function renderProducts() {
           <p class="card-desc">${item.desc}</p>
         </div>
       </div>
+
+      <div class="card-footer">
+        <a href="https://wa.me/919995369708?text=${encodeURIComponent('Hello CP Hardware Velliparamba, I would like to check availability and rates for: ' + item.title)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-full" aria-label="Inquire about ${item.title} on WhatsApp">
+          <span class="material-symbols-outlined" style="font-size: 16px;">chat</span>
+          <span>Ask on WhatsApp</span>
+        </a>
+      </div>
     </article>
   `).join('');
+
+  // Re-observe newly rendered cards for reveal
+  setupScrollReveal();
 }
 
 // Setup Event Listeners
@@ -96,6 +113,110 @@ function setupEventListeners() {
       renderProducts();
     });
   });
+}
+
+// Parallax Effects Engine (Scroll & Mouse)
+function setupParallaxEffects() {
+  const heroImageWrapper = document.querySelector('.hero-image-wrapper');
+  const parallaxFloatingBadges = document.querySelectorAll('[data-parallax-speed]');
+
+  // Scroll Parallax via requestAnimationFrame
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+        // Subtle glide on hero photo
+        if (heroImageWrapper && scrollY < 800) {
+          heroImageWrapper.style.transform = `translate3d(0, ${scrollY * 0.08}px, 0)`;
+        }
+
+        // Floating chips parallax
+        parallaxFloatingBadges.forEach(badge => {
+          const speed = parseFloat(badge.dataset.parallaxSpeed) || 0.1;
+          badge.style.transform = `translate3d(0, ${scrollY * speed}px, 0)`;
+        });
+
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // 3D Card Hover Tilt on Hero Photo (Desktop only)
+  if (heroImageWrapper && window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) {
+    heroImageWrapper.addEventListener('mousemove', (e) => {
+      const rect = heroImageWrapper.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      heroImageWrapper.style.transform = `translate3d(0, ${scrollY * 0.08}px, 0) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    heroImageWrapper.addEventListener('mouseleave', () => {
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      heroImageWrapper.style.transform = `translate3d(0, ${scrollY * 0.08}px, 0) perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+    });
+  }
+}
+
+// Scroll-triggered Reveal Animations
+function setupScrollReveal() {
+  const revealElements = document.querySelectorAll('.reveal-item:not(.revealed)');
+  if (!revealElements.length) return;
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: null,
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => observer.observe(el));
+  } else {
+    // Fallback if no IntersectionObserver
+    revealElements.forEach(el => el.classList.add('revealed'));
+  }
+}
+
+// Active Nav Link Highlighting on Scroll
+function setupNavHighlighting() {
+  const sections = document.querySelectorAll('section[id], main[id]');
+  const navLinks = document.querySelectorAll('.main-nav .nav-link');
+  if (!sections.length || !navLinks.length) return;
+
+  window.addEventListener('scroll', () => {
+    let currentId = '';
+    const scrollPosition = window.pageYOffset + 120;
+
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      if (scrollPosition >= top && scrollPosition < top + height) {
+        currentId = section.getAttribute('id');
+      }
+    });
+
+    if (currentId) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    }
+  }, { passive: true });
 }
 
 // Custom Inquiry Form Handler

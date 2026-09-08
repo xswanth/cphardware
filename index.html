@@ -261,8 +261,12 @@
             </div>
           </div>
 
-          <!-- Hero Right Image Column - Clean Presentation -->
+          <!-- Hero Right Image Column - Clean Presentation with Parallax Badges -->
           <div class="hero-image-wrapper">
+            <div class="hero-floating-badge hero-floating-badge-top" data-parallax-speed="-0.08">
+              <span class="material-symbols-outlined" style="color: var(--secondary); font-size: 16px;">verified</span>
+              <span>Velliparamba, Kozhikode</span>
+            </div>
             <div class="hero-image-box">
               <img src="shopin.jpg" alt="CP Hardware Store exterior building and shop counter in Velliparamba Kozhikode Kerala" fetchpriority="high" />
             </div>
@@ -276,15 +280,41 @@
                 <span>Call Shop</span>
               </a>
             </div>
+            <div class="hero-floating-badge hero-floating-badge-bottom" data-parallax-speed="0.1">
+              <span class="material-symbols-outlined" style="color: #16a34a; font-size: 16px;">schedule</span>
+              <span>Mon - Sat • 7:30 AM - 8:00 PM</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Parallax Industrial Ticker Tape -->
+    <div class="parallax-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item">Plumbing Pipes &amp; Valves <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Electrical Cables &amp; Switches <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Paints &amp; Wall Putty <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Power Drills &amp; Hand Tools <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Door Locks &amp; Hinges <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Fasteners, Nuts &amp; Bolts <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Garden Hoses &amp; Sprayers <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Velliparamba, Kozhikode <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Plumbing Pipes &amp; Valves <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Electrical Cables &amp; Switches <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Paints &amp; Wall Putty <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Power Drills &amp; Hand Tools <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Door Locks &amp; Hinges <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Fasteners, Nuts &amp; Bolts <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Garden Hoses &amp; Sprayers <span class="ticker-dot">•</span></span>
+        <span class="ticker-item">Velliparamba, Kozhikode <span class="ticker-dot">•</span></span>
+      </div>
+    </div>
+
     <!-- Snap & Send Feature Banner -->
     <section class="snap-send-section">
       <div class="container">
-        <div class="snap-card">
+        <div class="snap-card reveal-item">
           <div class="snap-grid">
             <div>
               <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Need to check stock or rates?</h2>
@@ -332,7 +362,7 @@
     <!-- Store Catalog Guide & Overview Section -->
     <section class="catalog-section" id="catalog">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item">
           <div>
             <div class="subtitle-tag">Store Catalog Overview</div>
             <h2 class="section-title">Available Item Categories</h2>
@@ -370,7 +400,7 @@
         </div>
 
         <div class="features-grid">
-          <div class="feature-card">
+          <div class="feature-card reveal-item">
             <div class="feature-icon-box" style="color: var(--primary);">
               <span class="material-symbols-outlined">verified</span>
             </div>
@@ -380,7 +410,7 @@
             </p>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card reveal-item">
             <div class="feature-icon-box" style="color: var(--tertiary);">
               <span class="material-symbols-outlined">inventory_2</span>
             </div>
@@ -390,7 +420,7 @@
             </p>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card reveal-item">
             <div class="feature-icon-box" style="color: #166534;">
               <span class="material-symbols-outlined">support_agent</span>
             </div>
@@ -400,7 +430,7 @@
             </p>
           </div>
 
-          <div class="feature-card">
+          <div class="feature-card reveal-item">
             <div class="feature-icon-box" style="color: var(--secondary);">
               <span class="material-symbols-outlined">price_check</span>
             </div>
@@ -416,7 +446,7 @@
     <!-- Location & Store Guide Section (No Busiest Hours) -->
     <section class="location-section" id="location">
       <div class="container">
-        <div class="location-box">
+        <div class="location-box reveal-item">
           <div class="location-grid">
             <div class="location-info">
               <div>
@@ -497,7 +527,7 @@
     <section class="quote-section" id="inquiry">
       <div class="container">
         <div class="quote-grid">
-          <div>
+          <div class="reveal-item">
             <div style="display: inline-flex; align-items: center; gap: 0.35rem; color: var(--secondary); font-family: var(--font-headline); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem;">
               <span class="material-symbols-outlined" style="font-size: 18px;">chat</span>
               <span>Direct WhatsApp Inquiry</span>
@@ -524,7 +554,7 @@
           </div>
 
           <!-- Form Card -->
-          <div class="quote-form-card">
+          <div class="quote-form-card reveal-item">
             <form id="materialQuoteForm" onsubmit="handleQuoteSubmit(event)">
               <div class="form-row">
                 <div class="form-group">
