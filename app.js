@@ -111,79 +111,64 @@ function setupEventListeners() {
 
 // Parallax Effects Engine (Scroll & Mouse)
 function setupParallaxEffects() {
-  const heroImageWrapper = document.querySelector('.hero-image-wrapper');
-  const parallaxFloatingBadges = document.querySelectorAll('[data-parallax-speed]');
+  const nav = document.getElementById('siteNav');
+  const heroBg = document.getElementById('heroBg');
+  const heroMark = document.getElementById('heroMark');
+  const decalWrench = document.getElementById('decalWrench');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Scroll Parallax via requestAnimationFrame
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (!ticking) {
       window.requestAnimationFrame(() => {
-        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-
-        // Subtle glide on hero photo
-        if (heroImageWrapper && scrollY < 800) {
-          heroImageWrapper.style.transform = `translate3d(0, ${scrollY * 0.08}px, 0)`;
+        const y = window.scrollY;
+        
+        // Header scroll background toggle
+        if (nav) {
+          nav.classList.toggle('scrolled', y > 40);
         }
 
-        // Floating chips parallax
-        parallaxFloatingBadges.forEach(badge => {
-          const speed = parseFloat(badge.dataset.parallaxSpeed) || 0.1;
-          badge.style.transform = `translate3d(0, ${scrollY * speed}px, 0)`;
-        });
+        // Parallax glide on hero elements if motion is enabled
+        if (!reduceMotion && y < window.innerHeight) {
+          if (heroBg) heroBg.style.transform = `translateY(${y * 0.12}px)`;
+          if (heroMark) heroMark.style.transform = `translateY(${y * -0.05}px)`;
+          if (decalWrench) decalWrench.style.transform = `translateY(${y * 0.06}px)`;
+        }
 
         ticking = false;
       });
       ticking = true;
     }
   }, { passive: true });
-
-  // 3D Card Hover Tilt on Hero Photo (Desktop only)
-  if (heroImageWrapper && window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) {
-    heroImageWrapper.addEventListener('mousemove', (e) => {
-      const rect = heroImageWrapper.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -6;
-      const rotateY = ((x - centerX) / centerX) * 6;
-
-      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      heroImageWrapper.style.transform = `translate3d(0, ${scrollY * 0.08}px, 0) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-
-    heroImageWrapper.addEventListener('mouseleave', () => {
-      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      heroImageWrapper.style.transform = `translate3d(0, ${scrollY * 0.08}px, 0) perspective(1000px) rotateX(0deg) rotateY(0deg)`;
-    });
-  }
 }
 
 // Scroll-triggered Reveal Animations
 function setupScrollReveal() {
-  const revealElements = document.querySelectorAll('.reveal-item:not(.revealed)');
+  const revealElements = document.querySelectorAll('.reveal:not(.in):not(.revealed), .reveal-item:not(.revealed)');
   if (!revealElements.length) return;
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          entry.target.classList.add('in');
           entry.target.classList.add('revealed');
           obs.unobserve(entry.target);
         }
       });
     }, {
       root: null,
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
+      threshold: 0.1,
+      rootMargin: '0px 0px -30px 0px'
     });
 
     revealElements.forEach(el => observer.observe(el));
   } else {
     // Fallback if no IntersectionObserver
-    revealElements.forEach(el => el.classList.add('revealed'));
+    revealElements.forEach(el => {
+      el.classList.add('in');
+      el.classList.add('revealed');
+    });
   }
 }
 
