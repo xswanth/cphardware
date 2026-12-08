@@ -30,7 +30,7 @@ const CATALOG_ITEMS = [
     id: 'paints',
     category: 'paints',
     title: 'Paints & Wall Care',
-    brand: 'Asian Paints • Berger • Dr. Fixit',
+    brand: 'Asian Paints • Berger • Dr. Fixit • Birla Opus',
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDI1FshlvaK3aLOmPfHMClVZM8onOPl3PQSLUQBV3woggYp8TJD7-kdgQn5Z72uYZbyvhPFwkNIBnfCGobhW6NfCNNyd_rE2A4eMWRhx2zmDq5SunzNOu_v0y0NkFonI87h-CKTAkxDwQPOHVZr7cX1TJedJvFGLkVXmYx1PRA1mMOUlyUkqTx7YtIGCYSD2hzMzOb78H0nwEDV5FwyYD2SzRiC-e6IMgxRc-hGhFQ7LT39ncxABtGY3g',
     desc: 'Interior and exterior wall emulsions, wall primers, enamel paint, waterproof coating, putty, rollers & brushes.'
   },
@@ -122,7 +122,7 @@ function setupParallaxEffects() {
     if (!ticking) {
       window.requestAnimationFrame(() => {
         const y = window.scrollY;
-        
+
         // Header scroll background toggle
         if (nav) {
           nav.classList.toggle('scrolled', y > 40);
@@ -207,10 +207,10 @@ function handleQuoteSubmit(event) {
   const items = document.getElementById('itemsList').value;
 
   const text = "Hello CP Hardware Velliparamba,%0A%0A" +
-               "*Name:* " + encodeURIComponent(name) + "%0A" +
-               "*Mobile:* " + encodeURIComponent(phone) + "%0A" +
-               "*Category:* " + encodeURIComponent(category) + "%0A%0A" +
-               "*Items Required / Inquiry:*%0A" + encodeURIComponent(items);
+    "*Name:* " + encodeURIComponent(name) + "%0A" +
+    "*Mobile:* " + encodeURIComponent(phone) + "%0A" +
+    "*Category:* " + encodeURIComponent(category) + "%0A%0A" +
+    "*Items Required / Inquiry:*%0A" + encodeURIComponent(items);
 
   const url = "https://wa.me/919995369708?text=" + text;
   window.open(url, '_blank');
